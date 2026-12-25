@@ -1,114 +1,396 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+    box-sizing: border-box
+}
+
+:root {
+    --paper: #fff9eb;
+    --dot: #e8dfca;
+    --surface: #fffefa;
+    --ink: #202032;
+    --text: var(--ink);
+    --mint: #66dfc0;
+    --coral: #ff9382;
+    --yellow: #ffda66;
+    --line: var(--ink);
+    --shadow: 0 4px 0 var(--ink);
+    --gap: clamp(12px, 2.6svh, 24px);
+    font: 16px/1.25 "Trebuchet MS", system-ui, sans-serif;
+}
+
+:root.dark {
+    color-scheme: dark;
+    --paper: #191928;
+    --dot: #303047;
+    --surface: #33334a;
+    --text: #fff9eb;
+    --line: #080815;
+    --shadow: 0 4px 0 var(--line);
 }
 
 body {
+    margin: 0;
+    min-height: 100svh;
+    padding: 22px 0 28px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(var(--dot) 1px, transparent 1.4px) center / 22px 22px var(--paper);
+    color: var(--text);
+}
+
+svg {
+    width: 1em;
+    height: 1em;
+    fill: none;
+    pointer-events: none
+}
+
+.symbols {
+    position: absolute;
+    width: 0;
+    height: 0
+}
+
+button {
+    display: grid;
+    place-items: center;
+    padding: 0;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+    transition: transform .14s, box-shadow .14s, background-color .16s;
+}
+
+button:focus-visible {
+    outline: 4px solid #5979ff;
+    outline-offset: 4px
+}
+
+.game {
+    width: min(91vw, 420px, max(310px, 100svh - 342px));
+    display: grid;
+    gap: var(--gap);
+    container-type: inline-size;
+}
+
+header,
+.score,
+.actions button,
+#gameStatus {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    user-select: none;
-    background-color: rgb(13, 120, 124);
 }
 
-#result {
-    width: 360px;
-    height: 40px;
-    font-size: 24px;
-    border: 2px solid rgb(18, 189, 160);
-    border-radius: 10px;
+header {
+    justify-content: space-between
 }
 
-#result::placeholder,
-#X::placeholder,
-#O::placeholder {
-    font-size: 24px;
-    color: rgb(13, 120, 124);
+h1 {
+    margin: 0;
+    font: 1000 12.4cqi/1.1 "Arial Black", system-ui, sans-serif;
+    letter-spacing: -.065em;
+    transform: rotate(-2deg);
+    text-shadow: 2px 3px var(--yellow);
 }
 
-.counter {
-    display: flex;
-    flex-direction: column;
-    border: 2px solid rgb(18, 189, 160);
-    border-radius: 10px;
+.dark h1 {
+    text-shadow: 2px 3px #986945
 }
 
-#X,
-#O {
-    width: 360px;
-    height: 40px;
-    font-size: 24px;
-    color: rgb(18, 189, 160);
+#themeBtn,
+.score,
+.actions button,
+#board {
+    border: 3px solid var(--line);
+    border-radius: 16px;
+    box-shadow: var(--shadow);
 }
 
-#display {
-    display: flex;
-    flex-direction: column;
-    border: 2px solid rgb(18, 189, 160);
-    border-radius: 10px;
+#themeBtn {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%
 }
 
-#btns {
-    display: flex;
-    flex-direction: row;
+#themeBtn svg,
+.actions svg,
+.loop,
+.zig {
+    stroke: currentColor;
+    stroke-width: 2.3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    width: 23px;
+    height: 23px;
 }
 
-#btn,
-#btn1 {
-    width: 180px;
-    height: 40px;
-    font-size: 24px;
-    cursor: pointer;
-    border: 2px solid rgb(18, 189, 160);
-    color: rgb(18, 189, 160);
-    border-radius: 10px;
-    transition: 0.5s;
+.sun,
+.dark .moon {
+    display: none
 }
 
-#btn:hover,
-#btn1:hover {
-    background-color: rgb(13, 120, 124);
+.dark .sun {
+    display: block;
+    color: var(--yellow)
 }
 
-#parent {
-    width: 360px;
-    height: 360px;
-    background-color: rgb(13, 120, 124);
-    border: 2px solid rgb(18, 189, 160);
-    border-radius: 20px;
+.scoreboard,
+.actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3.5cqi
 }
 
-.child {
-    width: 40px;
-    height: 40px;
-    background-color: rgb(18, 189, 160);
-    border-radius: 20px;
-    font-size: 2em;
-    text-align: center;
-    cursor: pointer;
-    transition: 0.5s;
+.score {
+    min-width: 0;
+    padding: 2.6cqi 3cqi;
+    gap: 1.6cqi;
+    font-size: clamp(.8rem, 4cqi, 1.05rem);
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
 }
 
-.child:hover {
-    background-color: rgb(18, 150, 160);
+.score svg {
+    width: 7.7cqi;
+    height: 7.7cqi
 }
 
-#h1 {
-    color: rgb(18, 189, 160);
+.score strong {
+    margin-left: auto;
+    font: 900 7cqi/1 system-ui;
+    font-variant-numeric: tabular-nums
 }
 
-footer {
-    width: 100%;
-    height: 10vh;
-    text-align: left;
-    background-color: gray;
+.player-x {
+    background: var(--mint)
 }
 
-footer>p {
-    font-size: 18px;
+.player-o {
+    background: var(--coral)
 }
 
-footer>p>i>span {
-    text-decoration: underline;
+.player-x svg {
+    --mint: white
+}
+
+.player-o svg {
+    --coral: white
+}
+
+#gameStatus {
+    justify-content: center;
+    gap: 14px;
+    font: 750 clamp(1rem, 5cqi, 1.4rem)/1.3 system-ui, sans-serif;
+    letter-spacing: -.035em;
+    margin: 4px 0 0;
+}
+
+#gameStatus::before,
+#gameStatus::after {
+    content: "";
+    width: 9cqi;
+    height: 3px;
+    border-radius: 4px;
+    background: currentColor;
+}
+
+#board {
+    display: grid;
+    aspect-ratio: 1;
+    grid-template: repeat(3, 1fr) / repeat(3, 1fr);
+    background: var(--line);
+    border-radius: 6cqi;
+    gap: 1.1cqi;
+    padding: .45cqi;
+    box-shadow: 0 6px var(--line);
+}
+
+.cells {
+    border: none;
+    border-radius: 1.6cqi;
+    min-width: 0;
+    min-height: 0
+}
+
+.cells:first-child {
+    border-top-left-radius: 4.7cqi
+}
+
+.cells:nth-child(3) {
+    border-top-right-radius: 4.7cqi
+}
+
+.cells:nth-child(7) {
+    border-bottom-left-radius: 4.7cqi
+}
+
+.cells:last-child {
+    border-bottom-right-radius: 4.7cqi
+}
+
+.cells:focus-visible {
+    outline-offset: -6px
+}
+
+.cells svg {
+    width: 21cqi;
+    height: 21cqi;
+    animation: pop .22s ease-out
+}
+
+.cells[aria-disabled="true"] {
+    cursor: default
+}
+
+.cells.winner {
+    background: var(--yellow)
+}
+
+.cells.winner svg {
+    animation: pop .35s ease-out
+}
+
+.actions {
+    margin-top: 6px
+}
+
+.actions button {
+    justify-content: center;
+    gap: 8px;
+    font-weight: 800;
+    font-size: clamp(.86rem, 4.2cqi, 1.12rem);
+    min-height: clamp(46px, 13cqi, 56px);
+}
+
+#playAgainBtn {
+    background: var(--yellow);
+    color: var(--ink)
+}
+
+.actions svg {
+    width: 1.1em;
+    height: 1.1em
+}
+
+@media (hover: hover) {
+    .cells:not([aria-disabled="true"]):hover {
+        background: #fff0bd
+    }
+
+    .dark .cells:not([aria-disabled="true"]):hover {
+        background: #484863
+    }
+
+    .actions button:hover,
+    #themeBtn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px var(--line)
+    }
+}
+
+.actions button:active,
+#themeBtn:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px var(--line)
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(.55) rotate(-8deg)
+    }
+
+    65% {
+        transform: scale(1.1)
+    }
+}
+
+.doodles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden
+}
+
+.doodles svg {
+    position: absolute
+}
+
+.cross,
+.ring {
+    width: min(10vw, 130px);
+    height: min(10vw, 130px);
+    filter: drop-shadow(2px 5px var(--line))
+}
+
+.cross {
+    left: 14%;
+    top: 23%;
+    transform: rotate(-17deg)
+}
+
+.ring {
+    right: 14%;
+    bottom: 22%
+}
+
+.spark-left,
+.spark-right {
+    width: 44px;
+    height: 44px
+}
+
+.spark-left {
+    left: 12%;
+    bottom: 19%
+}
+
+.spark-right {
+    right: 18%;
+    top: 17%
+}
+
+.loop,
+.zig {
+    stroke-width: 5;
+    width: 90px;
+    height: 76px
+}
+
+.loop {
+    bottom: 31%;
+    left: 19%
+}
+
+.zig {
+    top: 29%;
+    right: 12%;
+    transform: rotate(-12deg)
+}
+
+@media (max-width: 1000px) {
+    .doodles {
+        display: none
+    }
+}
+
+@media (max-height: 750px) {
+    :root {
+        --gap: 14px
+    }
+
+    body {
+        padding: 12px 0 18px
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    .cells svg,
+    .cells.winner svg {
+        animation: none;
+        transition: none
+    }
 }
